@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1e1e2f, #3a3a5f);
+    }
+
+    /* Slider Container */
+    .slider {
+        position: relative;
+        width: 90%;
+        max-width: 500px;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Image */
+    #img {
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        background-size: cover;
+        background-position: center;
+        transition: all 0.5s ease-in-out;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    /* Buttons */
+    #btn, #btn2 {
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #btn:hover, #btn2:hover {
+        background: rgba(255,255,255,0.4);
+        transform: scale(1.1);
+    }
+
+    /* Left Button */
+    #btn {
+        left: -20px;
+    }
+
+    /* Right Button */
+    #btn2 {
+        right: -20px;
+    }
+
+    /* Arrow Styles */
+    #btn::before, #btn2::before {
+        content: '';
+        width: 10px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 3px 3px 0;
+        display: inline-block;
+    }
+
+    #btn::before {
+        transform: rotate(135deg);
+    }
+
+    #btn2::before {
+        transform: rotate(-45deg);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+        .slider {
+            height: 220px;
+        }
+
+        #btn, #btn2 {
+            width: 35px;
+            height: 35px;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <div class="slider">
+    <div id="btn"></div>
+
+    <div id="img"></div>
+
+    <div id="btn2"></div>
+</div>
+</body>
+<script>
+    var imgs = ["https://a-static.besthdwallpaper.com/mountains-minimalist-scenery-wallpaper-2048x1152-81093_49.jpg", "https://a-static.besthdwallpaper.com/forest-scenery-watchtower-wallpaper-1152x720-87230_2.jpg",
+        "https://images.wallpapersden.com/image/download/red-mountains_a2hraWeUmZqaraWkpJRobWllrWdma2U.jpg",
+        "https://www.pixelstalk.net/wp-content/uploads/images3/Google-Wallpaper-Desktop-1920x1080.jpg", 'https://wallpapers.com/images/featured/google-desktop-background-mr7m7mefbe7v64i2.jpg']
+
+    btn = document.getElementById("btn")
+    
+    btn2 = document.getElementById("btn2")
+    image = document.getElementById("img")
+    count = -1
+    btn.addEventListener("click", () => {
+        count++
+        if (count < imgs.length) {
+            image.style.background = `url('${imgs[count]}')`
+            image.style.backgroundPosition = "center";
+            image.style.backgroundSize = "cover";
+        } else {
+            count = 0
+            image.style.background = `url('${imgs[count]}')`
+            image.style.backgroundPosition = "center";
+            image.style.backgroundSize = "cover";
+        }
+
+     
+
+    })
+
+btn2.addEventListener("click", () => {
+        count--
+        if (count < imgs.length && count>=0) {
+            image.style.background = `url('${imgs[count]}')`
+            image.style.backgroundPosition = "center";
+            image.style.backgroundSize = "cover";
+        } else {
+            count = imgs.length -1 
+            image.style.background = `url('${imgs[count]}')`
+            image.style.backgroundPosition = "center";
+            image.style.backgroundSize = "cover";
+        }
+
+     
+
+    })
+
+</script>
+
+</html>
